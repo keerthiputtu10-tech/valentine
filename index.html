@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial;
+            background-color: #ffe6f0;
+            overflow: hidden;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: grey;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Do you like me? 💕</h1>
+
+    <button id="yesBtn" onclick="nextQuestion()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😢</button>
+
+    <script>
+        const questions = [
+            "Do you like me Kayle? 💕",
+            "Will you go on a date with me? 🌹",
+            "Can I get a  Hug and Kiss Honey? 😌",
+            "Will you be my Valentine? 💖"
+        ];
+
+        let currentQuestion = 0;
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                document.getElementById("question").innerText = questions[currentQuestion];
+            } else {
+                document.body.innerHTML = `
+                    <h1>Yayyyy!! 💕🥰</h1>
+                    <h2>Best Valentine Ever 💖</h2>
+                `;
+            }
+        }
+
+        function moveNo() {
+            const button = document.getElementById("noBtn");
+
+            const maxX = window.innerWidth - button.offsetWidth;
+            const maxY = window.innerHeight - button.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+        }
+    </script>
+
+</body>
+</html>
